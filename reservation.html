@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reservation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+function sendWhatsApp() {
+  const name = document.getElementById("name").value;
+  const date = document.getElementById("date").value;
+  const time = document.getElementById("time").value;
+  const people = document.getElementById("people").value;
+
+  const phoneNumber = "6281234567890"; // GANTI NOMOR CAFE
+  const message = `Hello, I would like to make a reservation.%0A
+Name: ${name}%0A
+Date: ${date}%0A
+Time: ${time}%0A
+Guests: ${people}`;
+
+  window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+}
+</script>
+<body>
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">Café Élégant</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="reservation.html" class="active">Reservation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="reservation">
+  <section class="reservation">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Reservation</h2>
+      <span>Reserve your table with ease</span>
+    </div>
+
+    <form class="reservation-form" onsubmit="sendWhatsApp(); return false;">
+      
+      <input type="text" id="name" placeholder="Your Name" required>
+      
+      <input type="date" id="date" required>
+      
+      <input type="time" id="time" required>
+      
+      <input type="number" id="people" placeholder="Number of Guests" required>
+      
+      <button type="submit">Reserve via WhatsApp</button>
+
+    </form>
+
+  </div>
+</section>
